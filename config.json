@@ -1,0 +1,11 @@
+{
+  "application": "IPA 2.0 Update Converter",
+  "defaultTargetVersion": "2.0",
+  "defaultTargetBuild": "20",
+  "platform": "iOS",
+  "processing": "client-side",
+  "plistSupport": [
+    "XML"
+  ],
+  "archiveFormat": "ZIP/IPA"
+}
