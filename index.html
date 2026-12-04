@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Inspect iOS IPA archives, compare app versions, and export update metadata locally.">
+  <title>IPA 2.0 Update Converter</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="IPA Update Converter home">
+      <span class="brand-mark">IPA</span>
+      <span><strong>IPA 2.0</strong><small>UPDATE CONVERTER</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="privacy"><span class="pulse"></span> Local processing</span>
+      <a class="github-link" href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow">IOS ARCHIVE WORKSPACE</div>
+      <h1>Inspect. Compare.<br><span>Prepare your update.</span></h1>
+      <p>Load an IPA archive, review its app metadata, compare versions, and export a clean update manifest. Your archive stays in this browser.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="section-heading">
+        <div><span class="step">01</span><h2>Upload IPA archive</h2></div>
+        <span class="muted">.ipa · ZIP-based archive</span>
+      </div>
+      <label class="dropzone" id="dropzone" for="ipaFile" tabindex="0">
+        <input id="ipaFile" type="file" accept=".ipa,application/octet-stream,application/zip">
+        <span class="upload-icon" aria-hidden="true">↑</span>
+        <strong>Drop your IPA file here</strong>
+        <span class="muted">or <u>browse files</u> · Maximum size depends on your browser memory</span>
+        <span class="file-chip" id="fileChip" hidden></span>
+      </label>
+      <div class="toolbar">
+        <button class="button primary" id="inspectBtn" disabled>Inspect archive</button>
+        <button class="button secondary" id="clearBtn" type="button">Clear</button>
+        <span class="status" id="status" role="status">Waiting for an IPA file</span>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="section-heading">
+        <div><span class="step">02</span><h2>Archive inspection</h2></div>
+        <span class="muted" id="archiveCount">No archive loaded</span>
+      </div>
+      <div class="metadata-grid" id="metadataGrid">
+        <div class="empty-state"><span>▣</span><strong>No app metadata yet</strong><small>Upload and inspect an IPA to populate this panel.</small></div>
+      </div>
+      <div class="archive-panel">
+        <div class="panel-heading"><strong>Archive contents</strong><span class="muted" id="entryCount">0 entries</span></div>
+        <div class="entry-list" id="entryList"><div class="empty-row">Archive entries will appear here.</div></div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="section-heading">
+        <div><span class="step">03</span><h2>Version comparison</h2></div>
+        <span class="muted">Compare marketing versions and build numbers</span>
+      </div>
+      <div class="compare-grid">
+        <div class="version-card">
+          <label for="currentVersion">Current version</label>
+          <input id="currentVersion" type="text" placeholder="e.g. 1.4" value="">
+          <label for="currentBuild">Current build</label>
+          <input id="currentBuild" type="text" placeholder="e.g. 14" value="">
+        </div>
+        <div class="compare-arrow">→</div>
+        <div class="version-card target">
+          <label for="targetVersion">Target version</label>
+          <input id="targetVersion" type="text" placeholder="e.g. 2.0" value="2.0">
+          <label for="targetBuild">Target build</label>
+          <input id="targetBuild" type="text" placeholder="e.g. 20" value="20">
+        </div>
+      </div>
+      <div class="compare-result" id="compareResult">Inspect an IPA or enter version values to compare.</div>
+    </section>
+
+    <section class="workspace">
+      <div class="section-heading">
+        <div><span class="step">04</span><h2>Update metadata</h2></div>
+        <span class="muted">Export JSON manifest</span>
+      </div>
+      <div class="form-grid">
+        <label>App name<input id="appName" type="text" placeholder="App name"></label>
+        <label>Bundle identifier<input id="bundleId" type="text" placeholder="com.example.app"></label>
+        <label>Platform<input id="platform" type="text" value="iOS"></label>
+        <label>Minimum iOS version<input id="minimumOS" type="text" placeholder="e.g. 12.0"></label>
+        <label class="full">Release notes<textarea id="releaseNotes" rows="3" placeholder="Describe what's new in version 2.0..."></textarea></label>
+      </div>
+      <div class="export-row">
+        <div><strong>Ready to export?</strong><small>Creates a JSON update manifest from the values above.</small></div>
+        <button class="button primary" id="downloadBtn" disabled>Download update metadata ↓</button>
+      </div>
+      <p class="disclaimer">This tool inspects and reports archive metadata. It does not modify, re-sign, rebuild, or install an IPA. A valid iOS update must be built and signed with the appropriate Apple development credentials and provisioning.</p>
+    </section>
+
+    <footer><span>IPA 2.0 Update Converter</span><span>Static web app · GitHub Pages ready</span></footer>
+  </main>
+  <noscript><div class="noscript">JavaScript must be enabled to inspect IPA archives.</div></noscript>
+</body>
+</html>

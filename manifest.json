@@ -1,0 +1,9 @@
+{
+  "name": "IPA 2.0 Update Converter",
+  "short_name": "IPA Converter",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "description": "Inspect IPA archives and export update metadata."
+}
